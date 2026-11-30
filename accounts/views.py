@@ -1,12 +1,12 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
-from .forms import UserCreationForm, ProfileForm
+from .forms import CreateSeller, ProfileForm
 from .models import SellerProfile
 
 
 def register(request):
-    form = UserCreationForm(request.POST or None)
+    form = CreateSeller(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         user = form.save()
         SellerProfile.objects.create(user=user)
